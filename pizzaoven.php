@@ -7,10 +7,6 @@ global $path, $session, $v;
 
 <script type="text/javascript" src="<?php echo $path; ?>Modules/app/Lib/appconf.js?v=<?php echo $v; ?>"></script>
 <script type="text/javascript" src="<?php echo $path; ?>Modules/feed/feed.js?v=<?php echo $v; ?>"></script>
-
-<script type="text/javascript" src="<?php echo $path; ?>Lib/flot/jquery.flot.min.js?v=<?php echo $v; ?>"></script>
-<script type="text/javascript" src="<?php echo $path; ?>Lib/flot/jquery.flot.time.min.js?v=<?php echo $v; ?>"></script>
-<script type="text/javascript" src="<?php echo $path; ?>Lib/flot/jquery.flot.selection.min.js?v=<?php echo $v; ?>"></script>
 <script type="text/javascript" src="<?php echo $path; ?>Lib/vis.helper.js?v=2"></script>
 
 <style>
@@ -99,4 +95,29 @@ global $path, $session, $v;
     config.public = <?php echo $public; ?>;
     config.db = <?php echo json_encode($config); ?>;
 </script>
-<script type="text/javascript" src="<?php echo $path; ?>Modules/app/apps/pizzaoven/pizzaoven.js?v=1"></script>
+<script>
+// On some emoncms versions jQuery is loaded later in the page than this app
+// view. flot references jQuery at load time, so it (and pizzaoven.js, which
+// binds events at load time) must wait for jQuery before loading.
+(function () {
+    var base = "<?php echo $path; ?>";
+    var ver = "<?php echo $v; ?>";
+    var scripts = [
+        "Lib/flot/jquery.flot.min.js",
+        "Lib/flot/jquery.flot.time.min.js",
+        "Lib/flot/jquery.flot.selection.min.js",
+        "Modules/app/apps/pizzaoven/pizzaoven.js"
+    ];
+    function loadNext(i) {
+        if (i >= scripts.length) return;
+        var s = document.createElement("script");
+        s.src = base + scripts[i] + "?v=" + ver;
+        s.onload = function () { loadNext(i + 1); };
+        document.head.appendChild(s);
+    }
+    (function waitForJQuery() {
+        if (window.jQuery) loadNext(0);
+        else setTimeout(waitForJQuery, 50);
+    })();
+})();
+</script>
