@@ -1,0 +1,5 @@
+{
+    "title"          : "Pizza Oven",
+    "description"    : "Monitor pizza oven temperature with a live reading and temperature history graph.",
+    "order"          : 20
+}
