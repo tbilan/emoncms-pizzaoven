@@ -37,16 +37,16 @@ global $path, $session, $v;
 <!-- Top navigation bar -->
 <nav id="buttons" class="d-flex justify-content-between">
     <ul id="tabs" class="nav nav-pills mb-0">
-        <li><button class="viewpower active btn btn-large btn-link btn-inverse" title="<?php echo tr('Temperature View') ?>">
-                <span class="d-xs-none"><?php echo tr("Temp") ?></span>
-                <span class="d-none d-xs-inline-block"><?php echo tr("Temperature") ?></span>
+        <li><button class="viewpower active btn btn-large btn-link btn-inverse" title="<?php echo _('Temperature View') ?>">
+                <span class="d-xs-none"><?php echo _("Temp") ?></span>
+                <span class="d-none d-xs-inline-block"><?php echo _("Temperature") ?></span>
             </button></li>
     </ul>
     <ul class="text-right nav nav-pills mb-0">
-        <li><button class="btn btn-large btn-link btn-inverse config-open" title="<?php echo tr('Edit') ?>"><svg class="icon">
+        <li><button class="btn btn-large btn-link btn-inverse config-open" title="<?php echo _('Edit') ?>"><svg class="icon">
                     <use xlink:href="#icon-wrench"></use>
                 </svg></button></li>
-        <li><button class="btn btn-large btn-link btn-inverse config-close hide" title="<?php echo tr('Close') ?>"><svg class="icon">
+        <li><button class="btn btn-large btn-link btn-inverse config-close hide" title="<?php echo _('Close') ?>"><svg class="icon">
                     <use xlink:href="#icon-close"></use>
                 </svg></button></li>
     </ul>
@@ -56,11 +56,11 @@ global $path, $session, $v;
 <div id="app-block" style="display:none">
     <div class="d-flex justify-content-between">
         <div>
-            <h5 class="electric-title mb-0 text-md-larger text-light"><?php echo tr('OVEN TEMPERATURE') ?></h5>
+            <h5 class="electric-title mb-0 text-md-larger text-light"><?php echo _('OVEN TEMPERATURE') ?></h5>
             <h2 class="power-value display-sm-4 display-md-3 display-lg-2 mt-0 mb-lg-3 text-primary"><span id="tempnow">0</span><span class="power-unit">&deg;F</span></h2>
         </div>
         <div class="text-xs-right">
-            <h5 class="electric-title mb-0 text-md-larger text-light"><?php echo tr('PEAK') ?></h5>
+            <h5 class="electric-title mb-0 text-md-larger text-light"><?php echo _('PEAK') ?></h5>
             <h2 class="power-value display-sm-4 display-md-3 display-lg-2 mt-0 mb-lg-3 text-primary "><span id="maxwindow">---</span><span class="power-unit">&deg;F</span></h2>
         </div>
     </div>
@@ -78,7 +78,7 @@ global $path, $session, $v;
         <div class="row-fluid">
             <div class="span7 xapp-config-description">
                 <div class="xapp-config-description-inner text-light">
-                    <h2 class="app-config-title text-primary"><?php echo tr('Pizza Oven'); ?></h2>
+                    <h2 class="app-config-title text-primary"><?php echo _('Pizza Oven'); ?></h2>
                     <p class="lead">Monitor pizza oven temperature with a live reading and temperature history graph.</p>
                     <img src="<?php echo $path; ?><?php echo $appdir; ?>preview.png" class="img-rounded">
                 </div>
