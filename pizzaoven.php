@@ -80,7 +80,6 @@ global $path, $session, $v;
                 <div class="xapp-config-description-inner text-light">
                     <h2 class="app-config-title text-primary"><?php echo _('Pizza Oven'); ?></h2>
                     <p class="lead">Monitor pizza oven temperature with a live reading and temperature history graph.</p>
-                    <img src="<?php echo $path; ?><?php echo $appdir; ?>preview.png" class="img-rounded">
                 </div>
             </div>
             <div class="span5 app-config pt-3"></div>
